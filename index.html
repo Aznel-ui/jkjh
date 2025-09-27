@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ahmed</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #001f3f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      position: relative;
+    }
+    .star {
+      position: absolute;
+      top: -50px;
+      width: 20px;
+      height: 20px;
+      background: yellow;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px); }
+      100% { transform: translateY(110vh); }
+    }
+    h1, h2, p {
+      text-align: center;
+      margin: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    button, input[type="text"] {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px;
+    }
+    button {
+      background-color: #f2b6ff;
+      color: #0b1e3c;
+      cursor: pointer;
+    }
+    input[type="text"] {
+      width: 80%;
+      max-width: 300px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    .container {
+      max-width: 700px;
+      z-index: 1;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid gold;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <script>
+    for (let i = 0; i < 30; i++) {
+      let star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+  <div id="page1" class="container">
+    <h1>Happy Birthday Ahmed 🎉</h1>
+    <p>Want your present? You have to earn it 😏</p>
+    <button onclick="nextPage(2)">Let's Start</button>
+  </div>
+
+  <div id="page2" class="container hidden">
+    <h2>Who am I?</h2>
+    <p>I’m the best cousin you could ever have 😇</p>
+    <input type="text" id="answer1" placeholder="Type your answer here..." />
+    <button onclick="checkAnswer1()">Submit</button>
+  </div>
+
+  <div id="page3" class="container hidden">
+    <h2>Memory Test!</h2>
+    <p>In which year did we have a lot of fun with our uncle´s scooter? 😆</p>
+    <button onclick="nextPage(4)">2023</button>
+    <button onclick="wrongAnswer()">2021</button>
+    <button onclick="wrongAnswer()">2022</button>
+  </div>
+
+  <div id="page4" class="container hidden">
+    <h2>Be Honest 😏</h2>
+    <p>You can get your gift now… BUT only if you admit I'm cooler than you.</p>
+    <button onclick="nextPage(5)">Yes, you're cooler </button>
+    <button onclick="wrongAnswer()">Never</button>
+  </div>
+
+  <div id="page5" class="container hidden">
+    <h2>Write your wish ✨</h2>
+    <p>What is your biggest birthday wish?</p>
+    <textarea id="wish"></textarea><br />
+    <button onclick="nextPage(6)">Lock it in & continue 🎁</button>
+  </div>
+
+  <div id="page6" class="container hidden">
+    <h2>🎁 You unlocked your gift!</h2>
+    <div class="card">
+      <p style="text-align: left;">
+        Happy Birthday, Ahmed! 🎂🎈<br /><br />
+        Today is not just any day, it’s your day.<br />
+        The day someone truly special was born… <br /><br />
+        You know, I’ve always believed that cousins are like the siblings you choose to actually like, and you, Ahmed, are not just family by blood, you’re family by heart. You’ve always been there, with your jokes, your chaotic energy, and your way of making everything 100 times more fun.<br /><br />
+        I’ve shared so many memories with you; some hilarious, some weird, some sad; and I wouldn’t trade them for anything. Whether we’re just talking nonsense for hours, laughing for no reason, or just being lazy together, somehow, time with you is always special. Every moment becomes a memory.<br /><br />
+        Now that you’re turning 21 (wait what? already?!), I just want to tell you a few things:<br /><br />
+        I’m proud of the person you’re becoming.<br />
+        I believe in everything you’re capable of achieving.<br /><br />
+        And I hope, deep down, you’ll never forget that your favorite cousin is always here for you. (Yes, favorite. No debate. 😌)<br /><br />
+        Don’t lose the amazing spark you have. The kindness, the fun, the loyalty, the heart. Keep chasing your dreams, keep being you, and don’t let anything or anyone dull your shine.<br /><br />
+        You’re not just getting older, you’re becoming stronger, and even more awesome than before.<br /><br />
+        So today, celebrate big, and take a moment to realize how loved you are. Because honestly, life wouldn’t be the same without you.<br /><br />
+        Happy 21th birthday, Ahmed. Ou lah y twl f3mrk :)<br />
+        Let this year be full of surprises, success, and peace and may the next 21 years be even more epic.<br /><br />
+        With all my love,<br />
+        <strong>Niama ❤️</strong>
+      </p>
+    </div>
+    <button onclick="nextPage(1)">Play again?</button>
+  </div>
+
+  <script>
+    function nextPage(n) {
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('page' + i).classList.add('hidden');
+      }
+      document.getElementById('page' + n).classList.remove('hidden');
+    }
+
+    function checkAnswer1() {
+      const ans = document.getElementById('answer1').value.trim().toLowerCase();
+      if (ans === "niama" || ans === "you") {
+        nextPage(3);
+      } else {
+        alert("Wrong answer 😅 Try again!");
+      }
+    }
+
+    function wrongAnswer() {
+      alert("Oops! That's not right 😈 Try again.");
+    }
+  </script>
+</body>
+</html>
